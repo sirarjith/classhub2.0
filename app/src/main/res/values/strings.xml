@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">ClassHub</string>
+    <string name="tagline">Chronological Class Notes &amp; Unit PDF Compiler</string>
+    <string name="tab_sign_in">Sign In</string>
+    <string name="tab_create_account">Create Account</string>
+    <string name="tab_developer_mode">Developer Mode</string>
+    <string name="label_name">Full Name</string>
+    <string name="label_phone">Phone Number</string>
+    <string name="label_email">Email ID</string>
+    <string name="label_college_code">College Code</string>
+    <string name="label_dev_id">Developer ID</string>
+    <string name="label_password">Password</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="action_enter_dev">Enter Developer Mode</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="nav_upload_notes">Upload</string>
+    <string name="nav_compiled_pdfs">Compiled PDFs</string>
+    <string name="nav_approvals">Approvals</string>
+    <string name="nav_manage">Colleges &amp; Subjects</string>
+    <string name="action_preview">Preview</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_download">Export PDF</string>
+    <string name="action_share">Share</string>
+</resources>

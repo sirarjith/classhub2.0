@@ -1,0 +1,6 @@
+{
+  "name": "ClassHub",
+  "description": "College daily class notes hub for submission, single-best developer review, and unit-wise chronological PDF compilation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

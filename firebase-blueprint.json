@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized developer/admin member keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Google account email of the authorized admin." },
+        "addedByUid": { "type": "string", "description": "UID of the admin who granted access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when admin access was granted." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when admin record was updated." }
+      },
+      "required": ["email", "addedByUid", "createdAt", "updatedAt"]
+    },
+    "DeveloperSettings": {
+      "title": "DeveloperSettings",
+      "description": "Synced Developer Console login credentials managed by admins.",
+      "type": "object",
+      "properties": {
+        "developerId": { "type": "string", "description": "Developer login identifier." },
+        "password": { "type": "string", "description": "Developer console password." },
+        "updatedByUid": { "type": "string", "description": "UID of the admin who last updated credentials." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of initial creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["developerId", "password", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Registered student profile containing PII isolated to the owner and admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "name": { "type": "string", "description": "Student full display name." },
+        "normalizedName": { "type": "string", "description": "Lowercase trimmed name for case-insensitive sign-in." },
+        "phone": { "type": "string", "description": "Student phone number." },
+        "email": { "type": "string", "description": "Student email address." },
+        "collegeCode": { "type": "string", "description": "Authorized college code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when registered." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last profile update." }
+      },
+      "required": ["userId", "name", "normalizedName", "phone", "email", "collegeCode", "createdAt", "updatedAt"]
+    },
+    "College": {
+      "title": "College",
+      "description": "Authorized college created by an admin/developer.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Unique uppercase college code." },
+        "name": { "type": "string", "description": "College full name." },
+        "active": { "type": "boolean", "description": "Whether the college is active." },
+        "createdByUid": { "type": "string", "description": "Admin UID that created this college." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["code", "name", "active", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Developer-managed subject belonging to a college.",
+      "type": "object",
+      "properties": {
+        "collegeCode": { "type": "string", "description": "Parent college code." },
+        "name": { "type": "string", "description": "Subject display name." },
+        "normalizedName": { "type": "string", "description": "Lowercase trimmed subject name." },
+        "createdByUid": { "type": "string", "description": "Admin UID that created this subject." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["collegeCode", "name", "normalizedName", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ClassSlot": {
+      "title": "ClassSlot",
+      "description": "Atomic per-class upload slot tracker enforcing max 3 submissions and 1 per student.",
+      "type": "object",
+      "properties": {
+        "collegeCode": { "type": "string", "description": "Parent college code." },
+        "subjectId": { "type": "string", "description": "Subject document ID." },
+        "unit": { "type": "integer", "description": "Unit number 1 to 4." },
+        "classDate": { "type": "string", "description": "Class date in YYYY-MM-DD format." },
+        "submissionCount": { "type": "integer", "description": "Current number of filled slots (0..3)." },
+        "submitterUids": { "type": "array", "description": "UIDs of students who uploaded for this slot (max 3)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when first created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["collegeCode", "subjectId", "unit", "classDate", "submissionCount", "submitterUids", "createdAt", "updatedAt"]
+    },
+    "NoteSubmission": {
+      "title": "NoteSubmission",
+      "description": "Student daily class note submission metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the uploader." },
+        "studentName": { "type": "string", "description": "Display name of the uploading student." },
+        "collegeCode": { "type": "string", "description": "Authorized college code." },
+        "subjectId": { "type": "string", "description": "Subject document ID." },
+        "subjectName": { "type": "string", "description": "Subject display name." },
+        "unit": { "type": "integer", "description": "Unit number 1 to 4." },
+        "topic": { "type": "string", "description": "Lecture topic." },
+        "classDate": { "type": "string", "description": "Class date in YYYY-MM-DD format." },
+        "fileType": { "type": "string", "enum": ["IMAGE", "PDF"], "description": "Attachment file type." },
+        "originalFileName": { "type": "string", "description": "Original attachment filename." },
+        "fileSizeBytes": { "type": "integer", "description": "File size in bytes." },
+        "chunkCount": { "type": "integer", "description": "Number of binary data chunks stored in subcollection." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED"], "description": "Moderation status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of submission." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last status change." },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "Optional server timestamp when approved." }
+      },
+      "required": [
+        "userId", "studentName", "collegeCode", "subjectId", "subjectName",
+        "unit", "topic", "classDate", "fileType", "originalFileName",
+        "fileSizeBytes", "chunkCount", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "Base64-encoded binary slice of an uploaded note or compiled PDF.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the uploader." },
+        "chunkIndex": { "type": "integer", "description": "Zero-based chunk index." },
+        "dataBase64": { "type": "string", "description": "Base64-encoded bytes (max ~600KB)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when uploaded." }
+      },
+      "required": ["userId", "chunkIndex", "dataBase64", "createdAt"]
+    },
+    "CompiledPdf": {
+      "title": "CompiledPdf",
+      "description": "Chronologically compiled official Unit PDF for a subject and unit.",
+      "type": "object",
+      "properties": {
+        "collegeCode": { "type": "string", "description": "Parent college code." },
+        "subjectId": { "type": "string", "description": "Subject document ID." },
+        "subjectName": { "type": "string", "description": "Subject display name." },
+        "unit": { "type": "integer", "description": "Unit number 1 to 4." },
+        "fileName": { "type": "string", "description": "Official filename [Subject]_Unit[N].pdf." },
+        "pageCount": { "type": "integer", "description": "Total rendered pages in the compiled PDF." },
+        "approvedClassCount": { "type": "integer", "description": "Count of unique approved class dates included." },
+        "fileSizeBytes": { "type": "integer", "description": "Compiled PDF size in bytes." },
+        "chunkCount": { "type": "integer", "description": "Number of binary data chunks in subcollection." },
+        "updatedByUid": { "type": "string", "description": "Admin UID that compiled this PDF." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when first compiled." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last rebuilt." }
+      },
+      "required": [
+        "collegeCode", "subjectId", "subjectName", "unit", "fileName",
+        "pageCount", "approvedClassCount", "fileSizeBytes", "chunkCount",
+        "updatedByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "AppRelease": {
+      "title": "AppRelease",
+      "description": "Published ClassHub APK release metadata for in-app update prompts.",
+      "type": "object",
+      "properties": {
+        "latestVersionCode": { "type": "integer", "description": "Latest published Android versionCode." },
+        "latestVersionName": { "type": "string", "description": "Latest published versionName string." },
+        "downloadUrl": { "type": "string", "description": "HTTPS download URL (e.g. GitHub Releases APK link)." },
+        "releaseNotes": { "type": "string", "description": "Optional changelog notes shown to students." },
+        "forceUpdate": { "type": "boolean", "description": "Whether users must update before dismissing the dialog." },
+        "updatedByUid": { "type": "string", "description": "Admin UID who published the release." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when first created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": [
+        "latestVersionCode", "latestVersionName", "downloadUrl",
+        "releaseNotes", "forceUpdate", "updatedByUid", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/DeveloperSettings" },
+      "description": "Admin-only developer console credentials."
+    },
+    "/app_releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppRelease" },
+      "description": "Publicly readable (signed-in) app update release metadata managed by admins."
+    },
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Registered student profiles keyed by Firebase Auth UID."
+    },
+    "/colleges/{collegeCode}": {
+      "schema": { "$ref": "#/entities/College" },
+      "description": "Authorized colleges keyed by uppercase college code."
+    },
+    "/colleges/{collegeCode}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Developer-created subjects scoped to a college."
+    },
+    "/colleges/{collegeCode}/class_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/ClassSlot" },
+      "description": "Slot counters enforcing max 3 uploads per class and 1 per student."
+    },
+    "/colleges/{collegeCode}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/NoteSubmission" },
+      "description": "Daily student note submissions scoped to a college."
+    },
+    "/colleges/{collegeCode}/submissions/{submissionId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Binary file chunks for a note submission."
+    },
+    "/colleges/{collegeCode}/compiled_pdfs/{pdfId}": {
+      "schema": { "$ref": "#/entities/CompiledPdf" },
+      "description": "Official compiled Unit PDF metadata."
+    },
+    "/colleges/{collegeCode}/compiled_pdfs/{pdfId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Binary file chunks for a compiled Unit PDF."
+    }
+  }
+}
